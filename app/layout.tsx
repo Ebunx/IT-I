@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Store from "./components/store";
 import { CartProvider } from "./context/CartContext";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,8 +34,10 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <Navbar />
+             <Suspense fallback={<div>Loading...</div>}>
+              <Navbar />
           {children}
+        </Suspense>
           <Footer />
         </CartProvider>
       </body>
