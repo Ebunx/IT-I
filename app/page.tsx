@@ -2,6 +2,7 @@ import Image from "next/image";
 import Navbar from "./components/Navbar";
 import Store from "./components/store";
 import Footer from "./components/Footer";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -14,8 +15,9 @@ export default function Home() {
         <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
           Shop the latest styles and discover curated products with fast checkout.
         </p>
-      </div>
+      </div> 
       <Store />
+   
     </div>
   );
 }

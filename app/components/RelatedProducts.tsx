@@ -3,6 +3,13 @@
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 
+type product={
+    id:string,
+    image:string,
+    price:string,
+    title:string
+}
+
 const RelatedProducts = () => {
       const [products, setProducts] = useState([])
     
@@ -16,7 +23,7 @@ const RelatedProducts = () => {
     
       <div className='col-span-2 overflow-x-auto'>
                     <div className='flex gap-4 w-max '>
-                        {products.slice(5, 15).map((product, index) => (
+                        {products.slice(5, 15).map((product:product, index) => (
                              <Link href={`/product/${product.id}`}>
                             <div
                                 key={index}
